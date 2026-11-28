@@ -42,7 +42,6 @@
   .card.team { padding: 0; border-top: 0; overflow: hidden; }
   .card.team .band { background: var(--team, #000); color: var(--team-ink, #fff);
                      padding: 16px 20px 14px; border-bottom: 6px solid var(--team-alt, var(--silver)); }
-  .card.team .band .code { font: 700 .8rem/1 var(--head); letter-spacing: .14em; opacity: .8; margin-bottom: 4px; }
   .card.team .body { padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
   .card.team:hover .band, .card.team:focus-within .band { filter: brightness(1.12); }
   .next { color: var(--muted); font-size: .92rem; min-height: 2.8em; }
@@ -146,9 +145,8 @@
         card.style.setProperty('--team-alt', alt);
         card.style.setProperty('--team-ink', inkFor(main));
         const band = document.createElement('div'); band.className = 'band';
-        const code = document.createElement('div'); code.className = 'code'; code.textContent = t.code;
         const h = document.createElement('h2'); h.textContent = t.name;
-        band.append(code, h);
+        band.append(h);
         const body = document.createElement('div'); body.className = 'body';
         const nx = document.createElement('div'); nx.className = 'next'; nx.textContent = fmtNext(t.next);
         body.append(nx, actions(t.code));
