@@ -39,6 +39,17 @@ def detect_season():
     return FALLBACK_SEASON
 
 
+def fetch_websites(season_id):
+    """Map team code -> official website URL. Optional: returns {} on any failure."""
+    try:
+        data = json.loads(http_get(f"{API}?data_type=teams&season_id={season_id}"))
+        return {t["code"]: t["team_website_url"] for t in data.get("map", {}).values()
+                if str(t.get("team_website_url", "")).startswith("https://")}
+    except Exception as e:
+        print(f"warning: could not fetch team websites ({e})", file=sys.stderr)
+        return {}
+
+
 def fetch_schedule(season_id):
     # No phase filter, so playoff games are included once the league publishes them.
     weeks = json.loads(http_get(f"{API}?data_type=schedule&season_id={season_id}&mode=rest_of_season"))
@@ -145,6 +156,7 @@ def main():
 
     if a.all:
         os.makedirs(a.dir, exist_ok=True)
+        websites = fetch_websites(season)
         index = []
         for code, name in sorted(teams.items(), key=lambda t: t[1]):
             games = team_games(matches, code)
@@ -159,7 +171,8 @@ def main():
                 opp = m["squads"]["away" if home else "home"]["displayName"]
                 nxt = {"start": m["date"]["utcMatchStart"], "opponent": opp, "home": home,
                        "venue": m.get("venue", {}).get("name", "")}
-            index.append({"code": code, "name": name, "games": len(games), "next": nxt})
+            index.append({"code": code, "name": name, "games": len(games), "next": nxt,
+                          "website": websites.get(code)})
         write(os.path.join(a.dir, "league.ics"), build_ics(matches, "NLL - All Games"))
         meta = {"season_id": season, "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 "total_games": len(matches), "teams": index}

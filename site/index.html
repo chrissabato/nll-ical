@@ -44,6 +44,9 @@
                      padding: 16px 20px 14px; border-bottom: 6px solid var(--team-alt, var(--silver)); }
   .card.team .body { padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
   .card.team:hover .band, .card.team:focus-within .band { filter: brightness(1.12); }
+  .site-link { color: var(--muted); font-size: .88rem; text-decoration: underline;
+               text-underline-offset: 3px; align-self: flex-start; }
+  .site-link:hover { color: var(--text); }
   .next { color: var(--muted); font-size: .92rem; min-height: 2.8em; }
   .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
   .actions .btn { flex: 1 1 0; text-align: center; padding: 7px 6px; font-size: .85rem; letter-spacing: .04em; white-space: nowrap; }
@@ -150,6 +153,12 @@
         const body = document.createElement('div'); body.className = 'body';
         const nx = document.createElement('div'); nx.className = 'next'; nx.textContent = fmtNext(t.next);
         body.append(nx, actions(t.code));
+        if (t.website) {
+          const a = document.createElement('a');
+          a.className = 'site-link'; a.href = t.website; a.target = '_blank'; a.rel = 'noopener';
+          a.textContent = 'Team website ↗';
+          body.append(a);
+        }
         card.append(band, body);
         grid.append(card);
       }
