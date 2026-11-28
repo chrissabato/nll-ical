@@ -10,14 +10,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --magenta: #ce0f69; --magenta-dark: #b42066; --volt: #e0e722; --black: #000000;
-    --bg: #f7f7f7; --card: #ffffff; --text: #0a0a0a; --muted: #616265;
+    --volt: #e0e722; --black: #000000;
+    --btn: #000000; --btn-hover: #2c2c2c; --btn-ink: #ffffff;
+    --bg: #ffffff; --card: #ffffff; --text: #0a0a0a; --muted: #616265;
     --border: #dcdcdc; --chip: #f1f1f1; --chip-hover: #e5e5e5;
     --head: "Barlow Condensed", "Arial Narrow", sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #0a0a0a; --card: #161616; --text: #f7f7f7; --muted: #a6a7aa;
-            --border: #2c2c2c; --chip: #222222; --chip-hover: #2e2e2e; }
+            --border: #2c2c2c; --chip: #222222; --chip-hover: #2e2e2e;
+            --btn: #ffffff; --btn-hover: #dcdcdc; --btn-ink: #000000; }
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text);
@@ -31,7 +33,7 @@
   .lede { color: #cfd1d2; margin: 0; max-width: 560px; }
   main { max-width: 960px; margin: 0 auto; padding: 28px 16px 64px; }
   .section-title { font: 700 1.25rem/1 var(--head); text-transform: uppercase; letter-spacing: .06em;
-                   margin: 0 0 14px; display: inline-block; padding-bottom: 6px; border-bottom: 4px solid var(--magenta); }
+                   margin: 0 0 14px; display: inline-block; padding-bottom: 6px; border-bottom: 4px solid var(--volt); }
   .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
   .card { background: var(--card); border: 1px solid var(--border); border-top: 4px solid var(--black);
           padding: 16px; display: flex; flex-direction: column; gap: 10px; transition: border-color .2s; }
@@ -40,7 +42,7 @@
   .card h2 { font: 700 1.45rem/1.1 var(--head); text-transform: uppercase; letter-spacing: .02em; margin: 0; }
   .card.team { padding: 0; border-top: 0; overflow: hidden; }
   .card.team .band { background: var(--team, #000); color: var(--team-ink, #fff);
-                     padding: 14px 16px 12px; border-bottom: 6px solid var(--team-alt, var(--magenta)); }
+                     padding: 14px 16px 12px; border-bottom: 6px solid var(--team-alt, var(--volt)); }
   .card.team .band .code { font: 700 .8rem/1 var(--head); letter-spacing: .14em; opacity: .8; margin-bottom: 4px; }
   .card.team .body { padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
   .card.team:hover .band, .card.team:focus-within .band { filter: brightness(1.12); }
@@ -52,18 +54,20 @@
          letter-spacing: .06em; text-decoration: none; border: 2px solid var(--border); background: var(--chip);
          color: var(--text); cursor: pointer; transition: background .15s, border-color .15s; }
   .btn:hover { background: var(--chip-hover); }
-  .btn.primary { background: var(--magenta); border-color: var(--magenta); color: #fff; }
-  .btn.primary:hover { background: var(--magenta-dark); border-color: var(--magenta-dark); }
+  .btn.primary { background: var(--btn); border-color: var(--btn); color: var(--btn-ink); }
+  .btn.primary:hover { background: var(--btn-hover); border-color: var(--btn-hover); }
   .btn:focus-visible { outline: 3px solid var(--volt); outline-offset: 2px; box-shadow: 0 0 0 5px var(--black); }
   .league { margin-top: 36px; }
-  .league .card { background: var(--black); color: #fff; border-color: var(--black); border-top-color: var(--magenta); }
+  .league .card { background: var(--black); color: #fff; border-color: var(--black); border-top-color: var(--volt); }
   .league .card:hover, .league .card:focus-within { border-top-color: var(--volt); }
   .league .next { color: #cfd1d2; }
+  .league .btn.primary { background: #fff; border-color: #fff; color: #000; }
+  .league .btn.primary:hover { background: #dcdcdc; border-color: #dcdcdc; }
   .league .btn:not(.primary) { background: #1c1c1c; border-color: #3a3a3a; color: #fff; }
   .league .btn:not(.primary):hover { background: #2c2c2c; }
   footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: .85rem; }
   footer p { margin: 4px 0; }
-  .err { color: var(--magenta); font-weight: 600; }
+  .err { color: #c0392b; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -142,7 +146,7 @@
       for (const t of data.teams) {
         const card = document.createElement('div');
         card.className = 'card team';
-        const [main, alt] = TEAM_COLORS[t.code] || ['#000000', '#ce0f69'];
+        const [main, alt] = TEAM_COLORS[t.code] || ['#000000', '#8a8d8f'];
         card.style.setProperty('--team', main);
         card.style.setProperty('--team-alt', alt);
         card.style.setProperty('--team-ink', inkFor(main));
