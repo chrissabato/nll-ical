@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PPX8DJZZ');</script>
+<!-- End Google Tag Manager -->
 <title>NLL Team Calendars</title>
 <meta name="description" content="Subscribe to any National Lacrosse League team's schedule in Google Calendar, Apple Calendar or Outlook. Unofficial, updated every few hours.">
 <link rel="canonical" href="https://nllcalendar.com/">
@@ -83,6 +90,10 @@
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PPX8DJZZ"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <header class="masthead">
   <div class="inner">
     <p class="kicker">National Lacrosse League · Unofficial</p>
@@ -134,6 +145,13 @@
       `<a class="btn" href="${webcal}">Apple / Outlook</a>` +
       `<button class="btn" type="button">Copy URL</button>` +
       `<a class="btn" href="${https}" download>Download</a>`;
+    wrap.addEventListener('click', e => {
+      const b = e.target.closest('.btn');
+      if (!b) return;
+      const method = { 'Add to Google': 'google', 'Apple / Outlook': 'webcal',
+                       'Download': 'download' }[b.textContent] || 'copy_url';
+      (window.dataLayer = window.dataLayer || []).push({ event: 'calendar_subscribe', team: code, method });
+    });
     const copy = wrap.querySelector('button');
     copy.addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(https); copy.textContent = 'Copied!'; }
