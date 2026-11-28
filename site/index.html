@@ -88,8 +88,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   footer p { margin: 4px 0; }
   footer a { color: var(--text); text-underline-offset: 2px; }
   footer a:hover { color: var(--muted); }
-  :root { --fb-accent: #000000; --fb-accent-text: #ffffff; }
-  @media (prefers-color-scheme: dark) { :root { --fb-accent: #c1c6c8; --fb-accent-text: #000000; } }
+  [data-feedback-widget] {
+    --fb-accent: #000000; --fb-accent-text: #ffffff;
+    --fb-bg: #ffffff; --fb-text: #0a0a0a; --fb-muted: #616265; --fb-border: #dcdcdc;
+    --fb-input-bg: #ffffff; --fb-error: #c0392b; --fb-backdrop: rgba(0,0,0,.55);
+  }
+  @media (prefers-color-scheme: dark) {
+    [data-feedback-widget] {
+      --fb-accent: #c1c6c8; --fb-accent-text: #000000;
+      --fb-bg: #161616; --fb-text: #f7f7f7; --fb-muted: #a6a7aa; --fb-border: #2c2c2c;
+      --fb-input-bg: #0a0a0a; --fb-error: #ff6b5b; --fb-backdrop: rgba(0,0,0,.7);
+    }
+  }
   .err { color: #c0392b; font-weight: 600; }
 </style>
 </head>
