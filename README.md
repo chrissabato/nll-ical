@@ -1,7 +1,7 @@
 # NLL Team Calendars
 
 Unofficial iCal feeds for every National Lacrosse League team. Subscribe at
-**https://chrissabato.github.io/nll-ical/**
+**https://nllcalendar.com/**
 
 A GitHub Action runs `nll_ical.py` every 6 hours. It pulls the schedule from the
 JSON API behind nll.com/schedule, writes one `.ics` per team plus `league.ics`,
