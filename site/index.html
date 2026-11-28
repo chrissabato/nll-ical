@@ -86,6 +86,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .league .btn:hover { background: #2c2c2c; }
   footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: .85rem; }
   footer p { margin: 4px 0; }
+  footer a { color: var(--text); text-underline-offset: 2px; }
+  footer a:hover { color: var(--muted); }
+  :root { --fb-accent: #000000; --fb-accent-text: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root { --fb-accent: #c1c6c8; --fb-accent-text: #000000; } }
   .err { color: #c0392b; font-weight: 600; }
 </style>
 </head>
@@ -116,8 +120,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <footer>
     <p id="updated"></p>
     <p>Unofficial fan-made calendars, not affiliated with the National Lacrosse League. Data comes from the public NLL schedule and is refreshed every 6 hours. Google Calendar re-checks subscriptions on its own schedule, usually within a day.</p>
+    <p>Found a problem or have an idea? <a href="#feedback" id="feedback-link">Send feedback</a>.</p>
   </footer>
 </main>
+<script src="https://feedback.chrissabato.com/widget.js" data-app="nll-calendar" data-button="false"
+        data-font="inherit" data-radius="0" defer></script>
+<script>
+  document.getElementById('feedback-link').addEventListener('click', e => {
+    e.preventDefault();
+    if (window.FeedbackWidget) FeedbackWidget.open();
+  });
+</script>
 <script>
   // Primary + secondary colors taken from each team's official logo artwork.
   const TEAM_COLORS = {
