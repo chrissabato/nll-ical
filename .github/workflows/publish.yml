@@ -29,7 +29,7 @@ jobs:
       - name: Generate calendars
         run: |
           mkdir -p public
-          python3 nll_ical.py --all -d public
+          python3 nll_ical.py --all -d public --previous "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/teams.json"
           cp site/index.html public/
           touch public/.nojekyll
       - uses: actions/upload-pages-artifact@v3

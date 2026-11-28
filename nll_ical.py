@@ -12,6 +12,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.request
 from datetime import datetime, timezone, timedelta
 
@@ -39,15 +40,35 @@ def detect_season():
     return FALLBACK_SEASON
 
 
-def fetch_websites(season_id):
-    """Map team code -> official website URL. Optional: returns {} on any failure."""
-    try:
-        data = json.loads(http_get(f"{API}?data_type=teams&season_id={season_id}"))
-        return {t["code"]: t["team_website_url"] for t in data.get("map", {}).values()
-                if str(t.get("team_website_url", "")).startswith("https://")}
-    except Exception as e:
-        print(f"warning: could not fetch team websites ({e})", file=sys.stderr)
-        return {}
+def fetch_websites(season_id, previous_url=None, attempts=4):
+    """Map team code -> official website URL.
+
+    The NLL teams endpoint intermittently returns {"map": null}, so retry, then
+    fall back to the websites in the previously published teams.json.
+    Returns {} if every source fails; the site then shows names without links.
+    """
+    for i in range(attempts):
+        try:
+            teams = (json.loads(http_get(f"{API}?data_type=teams&season_id={season_id}")) or {}).get("map") or {}
+            sites = {t["code"]: t["team_website_url"] for t in teams.values()
+                     if str(t.get("team_website_url") or "").startswith("https://")}
+            if sites:
+                return sites
+            print(f"warning: teams API returned no websites (attempt {i + 1}/{attempts})", file=sys.stderr)
+        except Exception as e:
+            print(f"warning: teams API failed (attempt {i + 1}/{attempts}): {e}", file=sys.stderr)
+        if i < attempts - 1:
+            time.sleep(3 * (i + 1))
+    if previous_url:
+        try:
+            prev = json.loads(http_get(previous_url))
+            sites = {t["code"]: t["website"] for t in prev.get("teams", []) if t.get("website")}
+            if sites:
+                print(f"using {len(sites)} team websites from previous {previous_url}", file=sys.stderr)
+                return sites
+        except Exception as e:
+            print(f"warning: could not read previous teams.json ({e})", file=sys.stderr)
+    return {}
 
 
 def fetch_schedule(season_id):
@@ -142,6 +163,7 @@ def main():
     p.add_argument("-s", "--season", type=int, help="NLL API season_id (default: auto-detect)")
     p.add_argument("--all", action="store_true", help="write every team's feed plus league.ics and teams.json")
     p.add_argument("-d", "--dir", default=".", help="output directory for --all")
+    p.add_argument("--previous", help="URL of the last published teams.json, used as a fallback for team websites")
     p.add_argument("--list", action="store_true", help="list team codes and exit")
     a = p.parse_args()
 
@@ -156,7 +178,7 @@ def main():
 
     if a.all:
         os.makedirs(a.dir, exist_ok=True)
-        websites = fetch_websites(season)
+        websites = fetch_websites(season, a.previous)
         index = []
         for code, name in sorted(teams.items(), key=lambda t: t[1]):
             games = team_games(matches, code)
