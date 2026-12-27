@@ -227,7 +227,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       }
       document.getElementById('league-actions').replaceWith(actions('league'));
       document.getElementById('updated').textContent =
-        'Schedule last refreshed ' + new Date(data.updated).toLocaleString() + '.';
+        'Schedule last refreshed ' + new Date(data.updated).toLocaleString('en-US', {
+          month: '2-digit', day: '2-digit', year: 'numeric', hour: 'numeric', minute: '2-digit'
+        }) + '.';
     })
     .catch(e => {
       document.getElementById('teams').innerHTML = '<p class="err">Could not load the team list. Try again in a moment.</p>';
